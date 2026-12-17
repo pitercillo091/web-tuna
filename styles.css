@@ -548,43 +548,48 @@ strong {
     position: absolute;
     inset: 72px 0 0;
     z-index: 3;
+    overflow: hidden;
     pointer-events: none;
-}
-
-.hero__christmas::before,
-.hero__christmas::after {
-    content: '';
-    position: absolute;
-    inset: 0;
+    background:
+        radial-gradient(ellipse at 4% 0%, #d7a65832, transparent 40%),
+        radial-gradient(ellipse at 96% 0%, #d7a65832, transparent 40%);
 }
 
 .hero__christmas::before {
-    height: 25px;
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 34px;
     background:
-        radial-gradient(circle at 15px 9px, #fff4d1 0 2px, #ffca75 3px, transparent 10px),
-        radial-gradient(circle at 48px 14px, #ffe2ac 0 2px, #ff9a50 3px, transparent 10px),
-        radial-gradient(circle at 81px 9px, #fff3da 0 2px, #ffc675 3px, transparent 10px);
-    background-size: 96px 25px;
+        radial-gradient(circle at 29px 13px, #fff5d5 0 1px, #efb961 2px, #efb96150 5px, transparent 12px),
+        radial-gradient(circle at 72px 19px, #fff5d5 0 1px, #efb961 2px, #efb96155 6px, transparent 13px),
+        radial-gradient(circle at 115px 13px, #fff5d5 0 1px, #efb961 2px, #efb96150 5px, transparent 12px),
+        radial-gradient(ellipse 75px 28px at 72px -11px, transparent 96%, #c89f5d80 98%, transparent 100%);
+    background-size: 144px 34px;
     background-repeat: repeat-x;
 }
 
-.hero__christmas::after {
-    background-image:
-        radial-gradient(circle at 24px 44px, #fff 0 1px, transparent 2px),
-        radial-gradient(circle at 114px 132px, #fff 0 1.5px, transparent 2.5px),
-        radial-gradient(circle at 172px 216px, #fff 0 1px, transparent 2px),
-        radial-gradient(circle at 220px 289px, #fff 0 1.5px, transparent 2.5px);
-    background-size: 240px 320px;
-    opacity: 0.42;
-    animation: christmas-snowfall 5s ease-out forwards;
+.hero__christmas-sleigh {
+    position: absolute;
+    top: clamp(32px, 5vh, 60px);
+    left: 0;
+    width: clamp(160px, 27vw, 340px);
+    height: auto;
+    visibility: hidden;
+    filter: drop-shadow(0 3px 7px #130a08b3);
 }
 
-@keyframes christmas-snowfall {
-    to { background-position: 0 90px; }
+@media (prefers-reduced-motion: no-preference) {
+    .hero__christmas-sleigh {
+        animation: christmas-sleigh-flight 34s linear 2s infinite;
+    }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .hero__christmas::after { animation: none; }
+@keyframes christmas-sleigh-flight {
+    0% { visibility: visible; transform: translate3d(-105%, 12px, 0) rotate(-4deg); }
+    12% { visibility: visible; transform: translate3d(calc(50vw - 50%), 0, 0) rotate(-2deg); }
+    24% { visibility: visible; transform: translate3d(102vw, -16px, 0) rotate(-4deg); }
+    24.01%, 100% { visibility: hidden; transform: translate3d(-105%, 12px, 0); }
 }
 
 .hero__content {
