@@ -570,26 +570,75 @@ strong {
 }
 
 .hero__christmas-sleigh {
+    --sleigh-return-height: 34px;
     position: absolute;
-    top: clamp(32px, 5vh, 60px);
+    top: 24px;
     left: 0;
-    width: clamp(160px, 27vw, 340px);
+    width: clamp(145px, 24vw, 250px);
     height: auto;
     visibility: hidden;
     filter: drop-shadow(0 3px 7px #130a08b3);
 }
 
+.hero__christmas-tree,
+.hero__christmas-snowman {
+    position: absolute;
+    bottom: clamp(14px, 4vh, 38px);
+    width: auto;
+    height: clamp(54px, 12vh, 114px);
+    filter: drop-shadow(0 4px 8px #130a08b3);
+}
+
+.hero__christmas-tree { left: clamp(12px, 4vw, 60px); }
+.hero__christmas-snowman {
+    right: clamp(12px, 4vw, 60px);
+    height: clamp(46px, 10vh, 94px);
+    transform-origin: center bottom;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .hero__christmas-sleigh {
-        animation: christmas-sleigh-flight 34s linear 2s infinite;
+        animation: christmas-sleigh-flight 30s linear 2s infinite;
+    }
+
+    .hero__christmas-snowman {
+        animation: christmas-snowman-sway 5s ease-in-out infinite;
     }
 }
 
 @keyframes christmas-sleigh-flight {
-    0% { visibility: visible; transform: translate3d(-105%, 12px, 0) rotate(-4deg); }
-    12% { visibility: visible; transform: translate3d(calc(50vw - 50%), 0, 0) rotate(-2deg); }
-    24% { visibility: visible; transform: translate3d(102vw, -16px, 0) rotate(-4deg); }
-    24.01%, 100% { visibility: hidden; transform: translate3d(-105%, 12px, 0); }
+    0% { visibility: visible; transform: translate3d(-110%, 12px, 0) scaleX(1); }
+    24% { visibility: visible; transform: translate3d(102vw, 0, 0) scaleX(1); }
+    24.01%, 49.99% { visibility: hidden; transform: translate3d(102vw, 0, 0) scaleX(1); }
+    50% { visibility: visible; transform: translate3d(102vw, var(--sleigh-return-height), 0) scaleX(-1); }
+    74% { visibility: visible; transform: translate3d(-110%, calc(var(--sleigh-return-height) + 12px), 0) scaleX(-1); }
+    74.01%, 100% { visibility: hidden; transform: translate3d(-110%, calc(var(--sleigh-return-height) + 12px), 0) scaleX(-1); }
+}
+
+@keyframes christmas-snowman-sway {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.5deg); }
+}
+
+@media (max-width: 600px) {
+    .hero__christmas-tree { height: clamp(48px, 9vh, 75px); }
+    .hero__christmas-snowman { height: clamp(42px, 7vh, 62px); }
+}
+
+@media (max-height: 800px) {
+    .hero__christmas-sleigh {
+        --sleigh-return-height: 29px;
+        top: 10px;
+        width: clamp(110px, 19vw, 135px);
+    }
+
+    .hero__christmas + .hero__content {
+        padding-block: 174px 84px;
+    }
+}
+
+.hero__christmas + .hero__content {
+    z-index: 4;
 }
 
 .hero__content {
