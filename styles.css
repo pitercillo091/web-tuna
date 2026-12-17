@@ -589,7 +589,46 @@ strong {
     filter: drop-shadow(0 4px 8px #130a08b3);
 }
 
+.hero__christmas-snow {
+    position: absolute;
+    inset: 24px 0 0;
+    overflow: hidden;
+    mask-image: linear-gradient(transparent, #000 12%, #000 72%, transparent);
+}
+
+.hero__christmas-snow::before {
+    content: '';
+    position: absolute;
+    inset: -190px 0 0 -190px;
+    opacity: 0.53;
+    background:
+        radial-gradient(circle at 21px 18px, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 124px 57px, #fff 0 1.4px, transparent 2.5px),
+        radial-gradient(circle at 64px 113px, #fff 0 0.7px, transparent 1.7px),
+        radial-gradient(circle at 169px 159px, #fff 0 1px, transparent 2px);
+    background-size: 190px 190px;
+}
+
 .hero__christmas-tree { left: clamp(12px, 4vw, 60px); }
+.hero__christmas-tree img {
+    display: block;
+    width: auto;
+    height: 100%;
+}
+
+.hero__christmas-tree::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.38;
+    background:
+        radial-gradient(circle at 42% 24%, #fff8cc, #ffc76c88 2px, transparent 6px),
+        radial-gradient(circle at 63% 36%, #fff8cc, #ffc76c88 2px, transparent 5px),
+        radial-gradient(circle at 32% 54%, #fff8cc, #ffc76c88 2px, transparent 6px),
+        radial-gradient(circle at 79% 71%, #fff8cc, #ffc76c88 2px, transparent 5px),
+        radial-gradient(circle at 55% 83%, #fff8cc, #ffc76c88 2px, transparent 6px);
+}
+
 .hero__christmas-snowman {
     right: clamp(12px, 4vw, 60px);
     height: clamp(46px, 10vh, 94px);
@@ -597,6 +636,14 @@ strong {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .hero__christmas-snow::before {
+        animation: christmas-snow-drift 23s linear infinite;
+    }
+
+    .hero__christmas-tree::after {
+        animation: christmas-tree-glow 4.8s ease-in-out infinite alternate;
+    }
+
     .hero__christmas-sleigh {
         animation: christmas-sleigh-flight 30s linear 2s infinite;
     }
@@ -604,6 +651,15 @@ strong {
     .hero__christmas-snowman {
         animation: christmas-snowman-sway 5s ease-in-out infinite;
     }
+}
+
+@keyframes christmas-snow-drift {
+    to { transform: translate3d(190px, 190px, 0); }
+}
+
+@keyframes christmas-tree-glow {
+    from { opacity: 0.18; }
+    to { opacity: 0.72; }
 }
 
 @keyframes christmas-sleigh-flight {
