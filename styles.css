@@ -543,6 +543,50 @@ strong {
     z-index: 1;
 }
 
+/* Navidad 2026: decoración de la portada. */
+.hero__christmas {
+    position: absolute;
+    inset: 72px 0 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.hero__christmas::before,
+.hero__christmas::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.hero__christmas::before {
+    height: 25px;
+    background:
+        radial-gradient(circle at 15px 9px, #fff4d1 0 2px, #ffca75 3px, transparent 10px),
+        radial-gradient(circle at 48px 14px, #ffe2ac 0 2px, #ff9a50 3px, transparent 10px),
+        radial-gradient(circle at 81px 9px, #fff3da 0 2px, #ffc675 3px, transparent 10px);
+    background-size: 96px 25px;
+    background-repeat: repeat-x;
+}
+
+.hero__christmas::after {
+    background-image:
+        radial-gradient(circle at 24px 44px, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 114px 132px, #fff 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 172px 216px, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 220px 289px, #fff 0 1.5px, transparent 2.5px);
+    background-size: 240px 320px;
+    opacity: 0.42;
+    animation: christmas-snowfall 5s ease-out forwards;
+}
+
+@keyframes christmas-snowfall {
+    to { background-position: 0 90px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__christmas::after { animation: none; }
+}
+
 .hero__content {
     position: relative;
     z-index: 2;
