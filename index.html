@@ -104,14 +104,47 @@
             <img src="./FOTOS/72b7fa40-37f9-42c2-979c-3ad0fbbb410a.jfif" alt="La Tuna en un evento" class="hero__bg-img" loading="lazy">
         </div>
         <div class="hero__overlay"></div>
-        <div class="hero__christmas" aria-hidden="true">
-            <span class="hero__christmas-snow"></span>
-            <img class="hero__christmas-sleigh" src="./trineo-navidad.webp" alt="">
-            <span class="hero__christmas-tree">
-                <img src="./arbol-navidad.webp" alt="" decoding="async" width="229" height="260">
-            </span>
-            <img class="hero__christmas-snowman" src="./muneco-navidad.webp" alt="" decoding="async">
-        </div>
+        <template id="christmas-decoration">
+            <div class="hero__christmas" aria-hidden="true">
+                <span class="hero__christmas-snow"></span>
+                <img class="hero__christmas-sleigh" src="./trineo-navidad.webp" alt="">
+                <span class="hero__christmas-tree">
+                    <img src="./arbol-navidad.webp" alt="" decoding="async" width="229" height="260">
+                </span>
+                <img class="hero__christmas-snowman" src="./muneco-navidad.webp" alt="" decoding="async">
+            </div>
+        </template>
+        <script>
+            (() => {
+                document.currentScript.remove();
+                const template = document.getElementById('christmas-decoration');
+                const end = Date.parse('2027-01-07T00:00:00+01:00');
+                if (Date.now() >= end) {
+                    template.remove();
+                    return;
+                }
+
+                const decoration = template.content.firstElementChild;
+                template.replaceWith(decoration);
+
+                let timeout;
+                function checkDecoration() {
+                    clearTimeout(timeout);
+                    const remaining = end - Date.now();
+                    if (remaining <= 0) {
+                        decoration.remove();
+                        document.removeEventListener('visibilitychange', checkDecoration);
+                        window.removeEventListener('pageshow', checkDecoration);
+                        return;
+                    }
+                    timeout = setTimeout(checkDecoration, Math.min(remaining, 86400000));
+                }
+
+                document.addEventListener('visibilitychange', checkDecoration);
+                window.addEventListener('pageshow', checkDecoration);
+                checkDecoration();
+            })();
+        </script>
         <div class="hero__content animate-on-scroll">
             <p class="hero__tagline">✦ Música en vivo para momentos únicos ✦</p>
             <h1 class="hero__title text-reveal">Donde la tradición se convierte en <em>emoción</em></h1>
